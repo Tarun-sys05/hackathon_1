@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillExchange - Learn & Teach Skills</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">SE</div>
+                <span class="logo-text">SkillExchange</span>
+            </div>
+           <div class="nav-links" id="navLinksAuth" style="display: none;">
+                <a href="#home" class="nav-link active" data-page="home">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Home
+                </a>
+                <a href="#explore" class="nav-link" data-page="explore">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    Explore
+                </a>
+                <a href="#requests" class="nav-link" data-page="requests">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    Requests
+                </a>
+                <a href="#chat" class="nav-link" data-page="chat">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    Chat
+                </a>
+                <a href="#dashboard" class="nav-link" data-page="dashboard">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#profile" class="nav-link" data-page="profile">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    Profile
+                </a>
+            </div>
+            
+            <div class="credit-wallet" id="walletAuth" style="display: none;">
+                <div class="credit-badge available" id="navAvailCredits">🟢 3 Credits</div>
+                <div class="credit-badge locked" id="navLockCredits">🔒 0 Locked</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content" id="appMainContent">
+        <div id="home" class="page active">
+          <section class="hero hero-animate-in">
+                <div class="container hero-split-layout">
+                    <div class="hero-content-left">
+                        <div class="badge">
+                            <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                            Join 10,000+ students learning together
+                        </div>
+                        <h1 class="hero-title">
+                            <span class="gradient-text">Get Ahead with the</span><br>
+                            <span class="gradient-text-alt">Right Guidance</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            The ultimate peer-to-peer learning platform where students connect with peers, exchange knowledge, and achieve goals together.
+                        </p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary btn-hover-effect" onclick="triggerLoginFlow()">
+                                Get Started
+                                <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                </svg>
+                            </button>
+                            <button class="btn btn-secondary btn-hover-effect" onclick="navigateTo('dashboard')">
+                                View Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-content-right">
+                        <div class="hero-image-wrapper">
+                            <div class="hero-image-blob"></div>
+                            
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop" alt="Students learning" class="hero-floating-img">
+                            
+                            <div class="floating-ui-card card-1">
+                                <span style="color: #fbbf24;">⭐</span> 4.8/5 Rating
+                            </div>
+                            <div class="floating-ui-card card-2">
+                                <span style="color: #3b82f6;">🎓</span> 500+ Skills
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-bg-blur blur-1"></div>
+                <div class="hero-bg-blur blur-2"></div>
+            </section>
+
+            <section class="features">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title gradient-text">Why Skill Exchange?</h2>
+                        <p class="section-subtitle">Everything you want to learn and teach effectively</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon gradient-blue">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                            </div>
+                            <h3>Smart Matching</h3>
+                            <p>Connect with peers who want to learn what you know and teach what you want to learn.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon gradient-purple">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                            </div>
+                            <h3>Diverse Skills</h3>
+                            <p>From coding to cooking, music to mathematics - explore endless possibilities.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon gradient-green">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                            </div>
+                            <h3>Track Progress</h3>
+                            <p>Monitor your learning journey with detailed analytics and achievement tracking.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon gradient-orange">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                            </div>
+                            <h3>Earn Rewards</h3>
+                            <p>Get recognized for your contributions with badges, points, and leaderboard rankings.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item"><div class="stat-number">10,000+</div><div class="stat-label">Active Students</div></div>
+                        <div class="stat-item"><div class="stat-number">50,000+</div><div class="stat-label">Sessions Completed</div></div>
+                        <div class="stat-item"><div class="stat-number">500+</div><div class="stat-label">Skills Available</div></div>
+                        <div class="stat-item"><div class="stat-number">4.8/5</div><div class="stat-label">Average Rating</div></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="explore" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title gradient-text">Explore Skills</h1>
+                    <p class="page-subtitle">Discover amazing skills to learn from talented peers</p>
+                </div>
+
+                <div class="explore-layout">
+                    <aside class="filters-sidebar">
+                        <div class="filters-header">
+                            <svg class="filter-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                            <h3>Filters</h3>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <button class="filter-btn active" onclick="filterSkills('all')">All</button>
+                            <button class="filter-btn" onclick="filterSkills('technology')">Technology</button>
+                            <button class="filter-btn" onclick="filterSkills('music')">Music</button>
+                            <button class="filter-btn" onclick="filterSkills('arts')">Arts</button>
+                            <button class="filter-btn" onclick="filterSkills('business')">Business</button>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Level</h4>
+                            <button class="filter-btn-level active" onclick="filterLevel('all')">All</button>
+                            <button class="filter-btn-level" onclick="filterLevel('beginner')">Beginner</button>
+                            <button class="filter-btn-level" onclick="filterLevel('intermediate')">Intermediate</button>
+                            <button class="filter-btn-level" onclick="filterLevel('advanced')">Advanced</button>
+                        </div>
+                        <button class="btn-reset" onclick="resetFilters()">Reset Filters</button>
+                    </aside>
+
+                    <div class="skills-content">
+                        <div class="search-bar">
+                            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <input type="text" id="searchInput" placeholder="Search skills or users..." oninput="searchSkills()">
+                        </div>
+                        <div class="results-count">Found <span id="resultsCount">8</span> skills</div>
+                        <div class="skills-grid" id="skillsGrid">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="requests" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title gradient-text">Session Requests & Active</h1>
+                    <p class="page-subtitle">Manage your learning and teaching requests</p>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('incoming')">
+                        Incoming <span class="tab-badge">2</span>
+                    </button>
+                    <button class="tab" onclick="switchTab('sent')">
+                        Sent <span class="tab-badge">2</span>
+                    </button>
+                    <button class="tab" onclick="switchTab('upcoming')">
+                        Upcoming Sessions <span class="tab-badge" style="background:var(--primary); color:white;">1</span>
+                    </button>
+                </div>
+
+                <div id="requestsContent" class="requests-list">
+                    </div>
+            </div>
+        </div>
+
+        <div id="chat" class="page">
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <h2 class="gradient-text">Messages</h2>
+                        <p>3 conversations</p>
+                    </div>
+                    <div id="chatList" class="chat-list"></div>
+                </div>
+                <div class="chat-main" id="chatMain">
+                    <div class="chat-placeholder">
+                        <div class="placeholder-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        </div>
+                        <h3>Select a conversation</h3>
+                        <p>Choose a chat from the sidebar to start messaging</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard" class="page">
+            <div class="container">
+                
+                <div id="retentionNudge" class="retention-banner">
+                    <strong>💡 Pro Tip:</strong> You have unused credits! Head to the <strong>Explore</strong> tab to find new matches and book a session.
+                </div>
+
+                <div class="page-header">
+                    <h1 class="page-title gradient-text">Your Dashboard</h1>
+                    <p class="page-subtitle">Track your progress and compete with peers</p>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card gradient-blue">
+                        <div class="stat-card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+                        <div class="stat-card-value" id="dashTotalSessions">24</div>
+                        <div class="stat-card-label">Total Sessions</div>
+                    </div>
+                    <div class="stat-card gradient-purple">
+                        <div class="stat-card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+                        <div class="stat-card-value">3</div>
+                        <div class="stat-card-label">Skills Learned</div>
+                    </div>
+                    <div class="stat-card gradient-yellow">
+                        <div class="stat-card-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></div>
+                        <div class="stat-card-value">4.8</div>
+                        <div class="stat-card-label">Average Rating</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Sessions Over Time</h3>
+                        <canvas id="sessionsChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Learning Time by Skill</h3>
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+                <div class="leaderboard-card">
+                    <div class="leaderboard-header">
+                        <div class="leaderboard-icon gradient-yellow">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <div><h2>Leaderboard</h2><p>Top performers this month</p></div>
+                    </div>
+                    <div id="leaderboardList" class="leaderboard-list"></div>
+                </div>
+            </div>
+        </div>
+
+     <div id="profile" class="page">
+            <div class="container">
+                <div class="profile-header-modern">
+                    <div class="profile-banner-modern"></div>
+                    
+                    <div class="profile-content-modern">
+                        <div class="profile-top-section">
+                            <div class="profile-avatar-wrapper-modern">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop" class="profile-image-modern" alt="Profile Picture">
+                                <div class="verified-badge-modern">
+                                    <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-info-modern">
+                                <div class="profile-title-row">
+                                    <h1 class="profile-name-modern" id="profileBigName">Alex Johnson</h1>
+                                    <button class="btn btn-secondary edit-profile-btn">Edit Profile</button>
+                                </div>
+                                <div class="profile-meta-modern">
+                                    <span class="profile-rating-modern">⭐ 4.8</span>
+                                    <span class="meta-divider">•</span>
+                                    <span id="profileEmail">alex.j@example.com</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-stats-modern">
+                            <div class="stat-card-modern bg-blue-soft">
+                                <div class="stat-val-modern text-blue">24</div>
+                                <div class="stat-label-modern">Sessions Completed</div>
+                            </div>
+                            <div class="stat-card-modern bg-purple-soft">
+                                <div class="stat-val-modern text-purple">3</div>
+                                <div class="stat-label-modern">Skills Teaching</div>
+                            </div>
+                            <div class="stat-card-modern bg-green-soft">
+                                <div class="stat-val-modern text-green">3</div>
+                                <div class="stat-label-modern">Skills Learning</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+   <div id="aiAssistant" class="ai-assistant" style="display: none;">
+        <button class="ai-btn" onclick="toggleAI()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <div class="ai-status"></div>
+        </button>
+        <div id="aiChat" class="ai-chat hidden">
+            <div class="ai-chat-header">
+                <div class="ai-chat-header-content">
+                    <div class="ai-chat-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
+                    <div><h3>AI Assistant</h3></div>
+                </div>
+                <button onclick="toggleAI()"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            </div>
+            <div id="aiMessages" class="ai-messages">
+                <div class="ai-message"><div class="message-bubble ai-bubble">Hi! How can I help you today?</div></div>
+            </div>
+            <div class="ai-input-wrapper">
+                <input type="text" id="aiInput" placeholder="Ask me anything..." onkeypress="handleAIEnter(event)">
+                <button onclick="sendAIMessage()"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></button>
+            </div>
+        </div>
+    </div>
+
+  <div id="onboardingModal" class="overlay-fullscreen" style="display: none;">
+        <div class="workflow-card">
+            <h2 style="margin-bottom:0.5rem;">Welcome to SkillExchange</h2>
+            <p style="color:#6b7280; margin-bottom:1.5rem;">To give you the best matches, select your exact skills.</p>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label style="font-weight: 600; font-size:0.9rem;">Skills I can teach (Max 3)</label>
+                <div class="tag-selector" id="teachTags">
+                    <span class="workflow-tag selected">React.js</span>
+                    <span class="workflow-tag selected">JavaScript</span>
+                    <span class="workflow-tag">Python</span>
+                    <span class="workflow-tag">Figma</span>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label style="font-weight: 600; font-size:0.9rem;">Skills I want to learn (Max 3)</label>
+                <div class="tag-selector" id="learnTags">
+                    <span class="workflow-tag">Guitar</span>
+                    <span class="workflow-tag selected">UI Design</span>
+                    <span class="workflow-tag selected">Marketing</span>
+                </div>
+            </div>
+            <button class="btn btn-primary onboarding-submit-btn" onclick="completeOnboarding()">Save & Start Matching</button>
+        </div>
+    </div>
+    <div id="videoRoom" class="overlay-fullscreen" style="display: none; background: #0f172a;">
+        <div class="video-header">
+            <h3>🔴 Active Session</h3>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" style="background:transparent; color:white; border-color:#475569;" onclick="alert('Switching to Google Meet fallback...')">Fallback to Meet</button>
+                <button class="btn" style="background: #ef4444; color: white;" onclick="endSession()">End Session</button>
+            </div>
+        </div>
+        <div class="video-grid-layout">
+            <div class="video-feed remote">Waiting for Partner...</div>
+            <div class="video-feed local">Your Camera</div>
+        </div>
+    </div>
+
+    <div id="ratingModal" class="overlay-fullscreen" style="display: none;">
+        <div class="workflow-card" style="text-align: center;">
+            <div id="validationStep">
+                <div class="workflow-loader"></div>
+                <h2 style="margin-top:1rem;">Validating Session...</h2>
+                <p style="color:#6b7280;">Ensuring > 20 minute duration criteria was met.</p>
+            </div>
+            <div id="ratingStep" style="display: none;">
+                <h2 style="color: #10b981; margin-bottom: 0.5rem;">✅ Validated!</h2>
+                <p style="color:#6b7280; margin-bottom: 1rem;">Please rate your partner to release your locked credits.</p>
+                <div class="star-rating" id="stars" style="font-size: 2.5rem; margin-bottom: 1.5rem;">
+                    <span onclick="setRating(1)">⭐</span><span onclick="setRating(2)">⭐</span>
+                    <span onclick="setRating(3)">⭐</span><span onclick="setRating(4)">⭐</span><span onclick="setRating(5)">⭐</span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" id="submitRatingBtn" disabled onclick="submitRating()">Submit Rating</button>
+            </div>
+        </div>
+    </div>
+
+   <div id="loginModal" class="overlay-fullscreen" style="display: none;">
+        <form class="workflow-card login-card" onsubmit="event.preventDefault(); processLogin();">
+            <h2 class="gradient-text" style="margin-bottom: 0.5rem;">Create Your Account</h2>
+            <p style="color: #6b7280; margin-bottom: 1.5rem;">Join the SkillExchange community</p>
+
+            <div class="form-group" style="margin-bottom: 1rem; text-align: left;">
+                <label for="regName" style="font-weight: 600; font-size: 0.9rem;">Full Name</label>
+                <input type="text" id="regName" class="form-input" placeholder="e.g. Alex Johnson" required style="width: 100%; padding: 0.8rem; border: 1px solid #e5e7eb; border-radius: 8px; margin-top: 0.5rem;">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem; text-align: left;">
+                <label for="regEmail" style="font-weight: 600; font-size: 0.9rem;">Email Address</label>
+                <input type="email" id="regEmail" class="form-input" placeholder="alex@university.edu" required style="width: 100%; padding: 0.8rem; border: 1px solid #e5e7eb; border-radius: 8px; margin-top: 0.5rem;">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Complete Registration</button>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: #9ca3af;">By continuing, you agree to our Terms of Service.</p>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
